@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 
 from src.cache import PredictionCache
-from src.predict import EarthquakeDepthPredictor
+from src.predict_onnx import ONNXEarthquakeDepthPredictor
 
 
 # --------------------------------------------------
@@ -46,11 +46,11 @@ predictor = None
 async def lifespan(app: FastAPI):
     global predictor
 
-    logger.info("Loading TremorLens PyTorch model...")
+    logger.info("Loading TremorLens ONNX model...")
 
-    predictor = EarthquakeDepthPredictor()
+    predictor = ONNXEarthquakeDepthPredictor()
 
-    logger.info("PyTorch model loaded successfully.")
+    logger.info("ONNX model loaded successfully.")
 
     yield
 
@@ -62,10 +62,10 @@ async def lifespan(app: FastAPI):
 # --------------------------------------------------
 
 app = FastAPI(
-    title="TremorLens PyTorch API",
+    title="TremorLens ONNX API",
     description=(
         "Earthquake depth estimation using an "
-        "Optuna-tuned PyTorch neural network."
+        "Optuna-tuned ONNX neural network."
     ),
     version="1.0.0",
     lifespan=lifespan,
@@ -225,7 +225,7 @@ def home():
 def health():
     return {
         "status": "healthy",
-        "service": "TremorLens PyTorch API",
+        "service": "TremorLens ONNX API",
     }
 
 
@@ -247,7 +247,7 @@ def readiness():
         "status": "ready",
         "model_loaded": True,
         "model": (
-            "Optuna-tuned PyTorch neural network"
+            "Optuna-tuned ONNX neural network"
         ),
     }
 
@@ -310,7 +310,7 @@ def predict(request: PredictionRequest):
             ),
             "unit": "km",
             "model": (
-                "Optuna-tuned PyTorch neural network"
+                "Optuna-tuned ONNX neural network"
             ),
             "cache": cache_status,
         }

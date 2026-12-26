@@ -1,0 +1,30 @@
+﻿.venv/
+.git/
+data/
+frontend/
+reports/
+tests/
+artifacts/
+requirements-training.txt
+
+models/best_model.pt
+models/preprocessor.joblib
+models/target_scaler.joblib
+
+**/__pycache__/
+*.py[cod]
+*.log
+*.bak
+*.backup
+
+# Development-only files
+scripts/
+*.pre_cache_backup
+app.py.pre_cache_backup
+
+# Training-only Python modules
+src/data.py
+src/model.py
+src/predict.py
+src/train.py
+src/tune.py
