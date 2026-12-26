@@ -1,0 +1,98 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color-scheme: dark;
+
+  --bg-main: #0b0a13;
+  --bg-sidebar: #0e0c18;
+  --bg-card: #141220;
+  --bg-card-hover: #191628;
+  --border: rgba(190, 177, 235, 0.11);
+  --border-strong: rgba(190, 177, 235, 0.19);
+
+  --text-primary: #eeedf7;
+  --text-secondary: #a29db7;
+  --text-muted: #706b83;
+
+  --violet: #a78bfa;
+  --violet-bright: #b49aff;
+  --blue: #60a5fa;
+  --lavender: #c4b5fd;
+  --silver: #c5c3d4;
+
+  --font-heading: 'Space Grotesk', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--text-primary);
+  background: var(--bg-main);
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: #fff;
+  background: rgba(167, 139, 250, 0.35);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Light theme */
+.app-shell[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-main: #f4f5fa;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f0eff8;
+
+  --border: rgba(63, 52, 100, 0.10);
+  --border-strong: rgba(63, 52, 100, 0.18);
+
+  --text-primary: #211c32;
+  --text-secondary: #625b75;
+  --text-muted: #898397;
+
+  --violet: #7954d6;
+  --violet-bright: #6943ca;
+  --blue: #347fc9;
+  --lavender: #8b70d6;
+  --silver: #77738b;
+}

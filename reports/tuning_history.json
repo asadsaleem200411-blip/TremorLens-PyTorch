@@ -1,0 +1,127 @@
+﻿{
+    "study_name": "tremorlens_pytorch_optuna_tuning",
+    "number_of_trials": 10,
+    "best_trial_number": 0,
+    "best_validation_mae_km": 31.788641601721192,
+    "best_epoch": 49,
+    "best_parameters": {
+        "learning_rate": 0.006830470812614647,
+        "batch_size": 512,
+        "architecture": "64,32"
+    },
+    "training_rows": 100086,
+    "validation_rows": 20962,
+    "final_test_accessed": false,
+    "trials": [
+        {
+            "trial_number": 0,
+            "validation_mae_km": 31.788641601721192,
+            "parameters": {
+                "learning_rate": 0.006830470812614647,
+                "batch_size": 512,
+                "architecture": "64,32"
+            },
+            "best_epoch": 49,
+            "state": "COMPLETE"
+        },
+        {
+            "trial_number": 1,
+            "validation_mae_km": 33.36353668043575,
+            "parameters": {
+                "learning_rate": 0.007831975750737125,
+                "batch_size": 128,
+                "architecture": "64,32"
+            },
+            "best_epoch": 50,
+            "state": "COMPLETE"
+        },
+        {
+            "trial_number": 2,
+            "validation_mae_km": 51.28059899180241,
+            "parameters": {
+                "learning_rate": 0.0008076331965763243,
+                "batch_size": 256,
+                "architecture": "32"
+            },
+            "best_epoch": 46,
+            "state": "COMPLETE"
+        },
+        {
+            "trial_number": 3,
+            "validation_mae_km": 32.79946390476742,
+            "parameters": {
+                "learning_rate": 0.00046095195688922505,
+                "batch_size": 128,
+                "architecture": "64,32"
+            },
+            "best_epoch": 49,
+            "state": "COMPLETE"
+        },
+        {
+            "trial_number": 4,
+            "validation_mae_km": 32.69129156861597,
+            "parameters": {
+                "learning_rate": 0.0002015689464833516,
+                "batch_size": 256,
+                "architecture": "128,64,32"
+            },
+            "best_epoch": 49,
+            "state": "COMPLETE"
+        },
+        {
+            "trial_number": 5,
+            "validation_mae_km": 46.98056697008853,
+            "parameters": {
+                "learning_rate": 0.009475344191823791,
+                "batch_size": 128,
+                "architecture": "32"
+            },
+            "best_epoch": 49,
+            "state": "COMPLETE"
+        },
+        {
+            "trial_number": 6,
+            "validation_mae_km": 51.48640110966322,
+            "parameters": {
+                "learning_rate": 0.00028630049198811823,
+                "batch_size": 128,
+                "architecture": "32"
+            },
+            "best_epoch": 48,
+            "state": "COMPLETE"
+        },
+        {
+            "trial_number": 7,
+            "validation_mae_km": 33.130664029169715,
+            "parameters": {
+                "learning_rate": 0.005774176105996985,
+                "batch_size": 256,
+                "architecture": "64,32"
+            },
+            "best_epoch": 37,
+            "state": "COMPLETE"
+        },
+        {
+            "trial_number": 8,
+            "validation_mae_km": 46.632737087753846,
+            "parameters": {
+                "learning_rate": 0.004037082586589443,
+                "batch_size": 128,
+                "architecture": "32"
+            },
+            "best_epoch": 50,
+            "state": "COMPLETE"
+        },
+        {
+            "trial_number": 9,
+            "validation_mae_km": 50.79377273269274,
+            "parameters": {
+                "learning_rate": 0.0021396915984447954,
+                "batch_size": 256,
+                "architecture": "32"
+            },
+            "best_epoch": 48,
+            "state": "COMPLETE"
+        }
+    ]
+}

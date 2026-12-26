@@ -1,0 +1,25 @@
+﻿{
+    "model": {
+        "hidden_layers": [64, 32],
+        "activation": "ReLU"
+    },
+    "training": {
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "epochs": 50,
+        "random_seed": 42
+    },
+    "data": {
+        "split_year": 2015,
+        "target": "depth_km",
+        "numeric_features": [
+            "geo_x",
+            "geo_y",
+            "geo_z",
+            "magnitude"
+        ],
+        "categorical_features": [
+            "mag_type"
+        ]
+    }
+}
