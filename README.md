@@ -328,6 +328,32 @@ The development dataset is divided by `event_year`: records before 2015 are used
 ### Random seed and reproducibility
 
 Set the seed in `training.random_seed` in `configs/model_config.json`. The training and tuning scripts apply it to Python's `random` module, NumPy, and PyTorch. It controls random operations used by training and tuning, such as initialization and shuffled batches. It helps make runs repeatable with the same environment and data, but does not guarantee identical results across every platform or dependency version.
+### Keep model artifacts paired
+
+Each checkpoint must be used with the preprocessor and target scaler saved by the same run:
+
+| Model | Checkpoint | Preprocessor | Target scaler |
+|---|---|---|---|
+| Baseline | `models/best_model.pt` | `models/preprocessor.joblib` | `models/target_scaler.joblib` |
+| Tuned | `models/tuned_best_model.pt` | `models/tuned_preprocessor.joblib` | `models/tuned_target_scaler.joblib` |
+
+The Python prediction command loads the tuned set. Do not mix artifacts from different rows or training runs.
+
+### ONNX input and prediction path
+
+`scripts/export_onnx.py` exports the tuned neural network to `models/tuned_model.onnx`. The ONNX model accepts already-preprocessed feature vectors. It does not accept raw latitude, longitude, magnitude, and magnitude type directly.
+
+The Python prediction path accepts those raw values, converts latitude and longitude into spatial features, applies the saved preprocessor, runs the model, and converts the scaled output back to kilometres.
+
+### Troubleshoot missing tuned model files
+
+The Python predictor requires all three tuned files:
+
+- `models/tuned_best_model.pt`
+- `models/tuned_preprocessor.joblib`
+- `models/tuned_target_scaler.joblib`
+
+If one is missing, check that it exists at the listed path and that all three came from the same tuning run. The predictor raises `FileNotFoundError` with a message beginning `Required model file not found:` and the missing path.
 ## API Reference
 
 All versioned API endpoints use the `/api/v1` prefix.
