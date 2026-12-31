@@ -271,6 +271,24 @@ python -m pytest
 ```
 
 The tests cover data loading and chronological splitting, preprocessing, prediction, model behavior, caching, and API routes.
+### Validation results and final test split
+
+The MAE values reported in this README are from the validation split, which is used to compare models and select the best checkpoint during training and tuning. The final test split has not been evaluated, so these results should not be treated as final test performance.
+
+### Check API health and readiness
+
+With the backend running locally, open:
+
+- Health: `http://127.0.0.1:8000/api/v1/health`
+- Readiness: `http://127.0.0.1:8000/api/v1/ready`
+
+The health endpoint checks that the API is responding. The readiness endpoint confirms that the application and required model artifacts have loaded and are ready to serve predictions.
+
+### MLflow tracking setup and runs
+
+Both `src/train.py` and `src/tune.py` set the MLflow tracking URI to `databricks` and log runs to the `/Users/asadsaleem200411@gmail.com/TremorLens-PyTorch` experiment. Configure Databricks authentication and access to that experiment before running training or tuning.
+
+After a run completes, open the experiment in the Databricks workspace to review its runs, parameters, and metrics. The scripts also log the generated model and report files as run artifacts. Local summaries remain available in `reports/training_history.json` and `reports/tuning_history.json`.
 ## API Reference
 
 All versioned API endpoints use the `/api/v1` prefix.
