@@ -107,6 +107,15 @@ The tuned model improved validation MAE by approximately 2.63% compared with the
 
 ## Project Structure
 
+## Project 3 Training and Tuning Demo
+
+Run both commands from the repository root after installing `requirements-training.txt`. Each run reads the local development dataset at `data/processed/development.csv`; the dataset is not included in this repository. The CSV must contain the model features, `depth_km`, `event_year`, and `event_id`. The scripts use the development records for chronological training and validation and do not access the final test partition.
+
+### Train the baseline model
+
+```powershell
+python -m src.train
+
 ```text
 TremorLens-PyTorch/
 ├── app.py
