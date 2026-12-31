@@ -289,6 +289,26 @@ The health endpoint checks that the API is responding. The readiness endpoint co
 Both `src/train.py` and `src/tune.py` set the MLflow tracking URI to `databricks` and log runs to the `/Users/asadsaleem200411@gmail.com/TremorLens-PyTorch` experiment. Configure Databricks authentication and access to that experiment before running training or tuning.
 
 After a run completes, open the experiment in the Databricks workspace to review its runs, parameters, and metrics. The scripts also log the generated model and report files as run artifacts. Local summaries remain available in `reports/training_history.json` and `reports/tuning_history.json`.
+### Prediction input validation
+
+The prediction request requires `latitude`, `longitude`, `magnitude`, and `mag_type`. Latitude must be from -90 to 90 degrees, longitude from -180 to 180 degrees, numeric values must be finite, and `mag_type` must contain at least one non-whitespace character. Extra fields are rejected.
+
+For example, a request with latitude `95` returns HTTP 422 with a validation detail indicating the value must be less than or equal to 90. A valid request body looks like:
+
+```json
+{
+  "latitude": 34.05,
+  "longitude": -118.25,
+  "magnitude": 4.5,
+  "mag_type": "ml"
+}
+```
+
+### Prediction cache
+
+`GET /api/v1/cache/stats` reports the current entry count, capacity, time-to-live, hits, misses, evictions, and expirations. A cache hit means the same latitude, longitude, magnitude, and magnitude type had a non-expired cached prediction, so the model did not need to calculate it again. Entries expire after 300 seconds; the cache holds up to 256 entries.
+
+`POST /api/v1/cache/clear` clears the entries. It requires the `X-Admin-Token` request header to match the backend's `CACHE_ADMIN_TOKEN` environment variable. Without a configured token or a matching header, the endpoint returns HTTP 403.
 ## API Reference
 
 All versioned API endpoints use the `/api/v1` prefix.
