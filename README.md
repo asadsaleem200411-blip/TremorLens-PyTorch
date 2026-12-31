@@ -236,7 +236,22 @@ Run these commands from the `frontend` directory:
 npm run lint
 npm run build
 ```
+### Configure the cache admin token
 
+For local development, set `CACHE_ADMIN_TOKEN` in the environment before starting the backend. In PowerShell:
+
+```powershell
+$env:CACHE_ADMIN_TOKEN = "replace_with_a_long_random_token"
+uvicorn app:app --reload
+```
+
+Send the same value in the `X-Admin-Token` header when calling `POST /api/v1/cache/clear`. Keep the token private and do not commit it.
+
+### Interpret the training reports
+
+`reports/training_history.json` summarizes the baseline run. Key fields include `run_id` and `experiment_id` for MLflow, `training_rows` and `validation_rows`, `best_validation_mae_km`, `epochs_completed`, and `history`. Each history entry contains the epoch number, scaled training loss, and validation MAE in kilometres. `final_test_accessed` records whether the final test partition was accessed.
+
+`reports/tuning_history.json` summarizes the Optuna run. Key fields include `study_name`, `number_of_trials`, `best_trial_number`, `best_validation_mae_km`, `best_epoch`, `best_parameters`, the training and validation row counts, and `final_test_accessed`. Its `trials` list records each trial's number, validation MAE, parameters, best epoch, and state.
 ## API Reference
 
 All versioned API endpoints use the `/api/v1` prefix.
