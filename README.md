@@ -236,7 +236,41 @@ Run these commands from the `frontend` directory:
 npm run lint
 npm run build
 ```
+### Verify saved model loading and prediction
 
+From the repository root, run:
+
+```powershell
+python -m src.predict
+```
+
+The predictor reloads the tuned checkpoint and its matching preprocessing artifacts:
+
+- `models/tuned_best_model.pt`
+- `models/tuned_preprocessor.joblib`
+- `models/tuned_target_scaler.joblib`
+
+A successful run prints an example estimated depth in kilometres.
+
+### Check ONNX export
+
+From the repository root, run:
+
+```powershell
+python scripts/export_onnx.py
+```
+
+The script exports `models/tuned_model.onnx`, checks the exported model, and compares PyTorch and ONNX predictions for three example inputs. Matching outputs within the script’s numerical tolerance, followed by `ONNX export and validation successful.`, indicate the check passed.
+
+### Run the tests
+
+From the repository root, run:
+
+```powershell
+python -m pytest
+```
+
+The tests cover data loading and chronological splitting, preprocessing, prediction, model behavior, caching, and API routes.
 ## API Reference
 
 All versioned API endpoints use the `/api/v1` prefix.
