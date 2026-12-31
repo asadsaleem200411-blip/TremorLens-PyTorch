@@ -309,6 +309,25 @@ For example, a request with latitude `95` returns HTTP 422 with a validation det
 `GET /api/v1/cache/stats` reports the current entry count, capacity, time-to-live, hits, misses, evictions, and expirations. A cache hit means the same latitude, longitude, magnitude, and magnitude type had a non-expired cached prediction, so the model did not need to calculate it again. Entries expire after 300 seconds; the cache holds up to 256 entries.
 
 `POST /api/v1/cache/clear` clears the entries. It requires the `X-Admin-Token` request header to match the backend's `CACHE_ADMIN_TOKEN` environment variable. Without a configured token or a matching header, the endpoint returns HTTP 403.
+### Model configuration
+
+`configs/model_config.json` defines the baseline model and training settings:
+
+- `model.hidden_layers` and `model.activation` describe the network architecture.
+- `training.learning_rate`, `training.batch_size`, and `training.epochs` configure baseline training.
+- `training.random_seed` sets the seed used by training and tuning.
+- `data.split_year` sets the chronological training/validation boundary.
+- `data.target`, `data.numeric_features`, and `data.categorical_features` identify the target and feature groups.
+
+The baseline training script reads these settings. Tuning uses the configured seed and split, while its trial count, search space, and maximum epochs are defined in `src/tune.py`.
+
+### Chronological training and validation split
+
+The development dataset is divided by `event_year`: records before 2015 are used for training, and records from 2015 onward are used for validation. The boundary comes from `data.split_year` in `configs/model_config.json`. Tuning uses this same training and validation data; it selects hyperparameters by validation MAE. The final test split has not been evaluated.
+
+### Random seed and reproducibility
+
+Set the seed in `training.random_seed` in `configs/model_config.json`. The training and tuning scripts apply it to Python's `random` module, NumPy, and PyTorch. It controls random operations used by training and tuning, such as initialization and shuffled batches. It helps make runs repeatable with the same environment and data, but does not guarantee identical results across every platform or dependency version.
 ## API Reference
 
 All versioned API endpoints use the `/api/v1` prefix.
